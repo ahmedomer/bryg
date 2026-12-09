@@ -8,7 +8,6 @@ struct BRYGApp: App {
         WindowGroup {
             RootView()
                 .environment(progress)
-                .fontDesign(.rounded)
         }
     }
 }

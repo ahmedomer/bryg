@@ -6,7 +6,7 @@ struct TileView: View {
     var showsSymbol = false
 
     var body: some View {
-        RoundedRectangle(cornerRadius: side * 0.24, style: .continuous)
+        RoundedRectangle(cornerRadius: Theme.tileRadius(for: side), style: .continuous)
             .fill(color.color)
             .overlay {
                 if showsSymbol {

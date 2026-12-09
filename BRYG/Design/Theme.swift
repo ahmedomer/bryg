@@ -3,7 +3,13 @@ import SwiftUI
 enum Theme {
     static let background = Color.appBackground
     static let surface = Color.boardSurface
-    static let cornerRadius: CGFloat = 22
+    /// Corner radius for cards and containers: crisp rather than bubbly.
+    static let cornerRadius: CGFloat = 10
+
+    /// Corner radius for a square block of the given side.
+    static func tileRadius(for side: CGFloat) -> CGFloat {
+        min(side * 0.12, 6)
+    }
 }
 
 extension View {
@@ -66,25 +72,23 @@ struct BrandMark: View {
     }
 
     private func square(_ color: BlockColor, _ side: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: side * 0.26, style: .continuous)
+        RoundedRectangle(cornerRadius: Theme.tileRadius(for: side), style: .continuous)
             .fill(color.color)
             .frame(width: side, height: side)
     }
 }
 
-/// "BRYG" with each letter in its color.
+/// "BRYG" set in SF Pro Black, expanded width. Color is left to the brand mark.
 struct Wordmark: View {
-    var size: CGFloat = 44
+    var size: CGFloat = 40
 
     var body: some View {
-        HStack(spacing: size * 0.04) {
-            ForEach(Array(zip("BRYG", BlockColor.allCases)), id: \.1) { letter, color in
-                Text(String(letter)).foregroundStyle(color.color)
-            }
-        }
-        .font(.system(size: size, weight: .black, design: .rounded))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("BRYG")
+        Text(verbatim: "BRYG")
+            .font(.system(size: size, weight: .black))
+            .fontWidth(.expanded)
+            .tracking(size * 0.06)
+            .foregroundStyle(.primary)
+            .accessibilityLabel("BRYG")
     }
 }
 

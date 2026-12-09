@@ -22,8 +22,6 @@ struct GameView: View {
             Spacer(minLength: 0)
 
             BoardView(board: session.board, onSwipe: session.move, onTap: session.slide(from:))
-                .padding(8)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius, style: .continuous))
 
             if session.isSolved && session.win == nil {
                 Button("New Board", systemImage: "arrow.counterclockwise", action: session.restart)
@@ -71,7 +69,7 @@ struct GameView: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.moves, format: .number)
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                    .font(.system(size: 48, weight: .bold))
                     .monospacedDigit()
                     .contentTransition(.numericText(value: Double(session.moves)))
                     .animation(.snappy, value: session.moves)

@@ -58,7 +58,7 @@ private struct SizeRow: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
-            .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius, style: .continuous))
             .contentShape(.rect)
         }
         .accessibilityIdentifier("size-\(size.dimension)")

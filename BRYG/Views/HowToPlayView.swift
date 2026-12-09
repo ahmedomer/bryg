@@ -51,7 +51,7 @@ struct HowToPlayView: View {
             Image(systemName: symbol)
                 .font(.title2)
                 .frame(width: 44, height: 44)
-                .background(Theme.surface, in: .rect(cornerRadius: 12, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 8, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)

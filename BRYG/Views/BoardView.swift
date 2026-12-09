@@ -8,6 +8,7 @@ struct BoardView: View {
 
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
 
     /// Movement below this distance (in points) counts as a tap rather than a swipe.
     private let tapThreshold: CGFloat = 12
@@ -15,23 +16,23 @@ struct BoardView: View {
     var body: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
-            let cell = side / CGFloat(board.dimension)
-            let tileSide = cell - max(1, cell * 0.1)
+            let layout = Layout(side: side, dimension: board.dimension)
+            let tileSide = layout.cell - max(1, layout.cell * 0.08)
 
             ZStack(alignment: .topLeading) {
-                quadrants(side: side)
+                trays(side: side)
 
                 ForEach(placedTiles) { placed in
                     TileView(color: placed.tile.color, side: tileSide, showsSymbol: differentiateWithoutColor)
                         .position(
-                            x: (CGFloat(board.column(of: placed.index)) + 0.5) * cell,
-                            y: (CGFloat(board.row(of: placed.index)) + 0.5) * cell
+                            x: layout.center(of: board.column(of: placed.index)),
+                            y: layout.center(of: board.row(of: placed.index))
                         )
                 }
             }
             .frame(width: side, height: side)
             .contentShape(.rect)
-            .gesture(input(cell: cell))
+            .gesture(input(layout: layout))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
@@ -47,29 +48,67 @@ struct BoardView: View {
         .accessibilityAction(named: "Slide right") { onSwipe(.right) }
     }
 
-    /// A faint tint behind each quadrant shows where every color belongs.
-    private func quadrants(side: CGFloat) -> some View {
-        let half = side / 2
+    /// Geometry of the board: four trays separated by a gap, each holding half the rows and
+    /// columns of blocks with an even colored margin on every side.
+    private struct Layout {
+        /// Gap between the four trays.
+        static let trayGap: CGFloat = 3
+        /// Colored margin between a tray's edge and its blocks.
+        static let trayPadding: CGFloat = 7
+
+        let half: CGFloat
+        let cell: CGFloat
+        let perTray: Int
+
+        init(side: CGFloat, dimension: Int) {
+            half = (side - Self.trayGap) / 2
+            perTray = dimension / 2
+            cell = (half - Self.trayPadding * 2) / CGFloat(perTray)
+        }
+
+        /// Origin of the tray holding the given row or column.
+        func trayOrigin(of line: Int) -> CGFloat {
+            line < perTray ? 0 : half + Self.trayGap
+        }
+
+        /// Center of a block in the given row or column, along one axis.
+        func center(of line: Int) -> CGFloat {
+            trayOrigin(of: line) + Self.trayPadding + (CGFloat(line % perTray) + 0.5) * cell
+        }
+
+        /// The row or column under a point along one axis, if it is over a block.
+        func line(at position: CGFloat) -> Int? {
+            let isSecondHalf = position >= half + Self.trayGap / 2
+            let local = position - (isSecondHalf ? half + Self.trayGap : 0) - Self.trayPadding
+            let index = Int((local / cell).rounded(.down))
+            guard local >= 0, index < perTray else { return nil }
+            return index + (isSecondHalf ? perTray : 0)
+        }
+    }
+
+    /// Four colored trays, one per quadrant, so each color's corner is obvious at a glance.
+    private func trays(side: CGFloat) -> some View {
+        let half = (side - Layout.trayGap) / 2
+        let offset = half + Layout.trayGap
         return ZStack(alignment: .topLeading) {
             ForEach(BlockColor.allCases, id: \.self) { color in
                 let row = color == .yellow || color == .green ? 1 : 0
                 let column = color == .red || color == .green ? 1 : 0
-                RoundedRectangle(cornerRadius: Theme.cornerRadius * 0.6, style: .continuous)
-                    .fill(color.color.opacity(0.12))
+                RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
+                    .fill(color.color.opacity(colorScheme == .dark ? 0.32 : 0.26))
                     .frame(width: half, height: half)
-                    .offset(x: CGFloat(column) * half, y: CGFloat(row) * half)
+                    .offset(x: CGFloat(column) * offset, y: CGFloat(row) * offset)
             }
         }
     }
 
-    private func input(cell: CGFloat) -> some Gesture {
+    private func input(layout: Layout) -> some Gesture {
         DragGesture(minimumDistance: 0)
             .onEnded { value in
                 let translation = value.translation
                 if hypot(translation.width, translation.height) < tapThreshold {
-                    let row = Int(value.startLocation.y / cell)
-                    let column = Int(value.startLocation.x / cell)
-                    guard (0..<board.dimension).contains(row), (0..<board.dimension).contains(column) else { return }
+                    let location = value.startLocation
+                    guard let row = layout.line(at: location.y), let column = layout.line(at: location.x) else { return }
                     onTap(board.index(row: row, column: column))
                 } else if abs(translation.width) > abs(translation.height) {
                     onSwipe(translation.width > 0 ? .right : .left)
