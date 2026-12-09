@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import BRYG
 
 struct BoardTests {
@@ -54,7 +55,7 @@ struct BoardTests {
 
     @Test func swappedBlocksAreNotSolved() {
         var colors = Self.solved4
-        colors.swapAt(0, 3) // blue <-> red
+        colors.swapAt(0, 3)  // blue <-> red
         let board = Board(size: .four, colors: colors)
         #expect(!board.isSolved)
         #expect(board.correctCount == 13)
@@ -72,12 +73,12 @@ struct BoardTests {
     }
 
     @Test func movesAtEdgeDoNothing() {
-        var board = Board(size: .four, colors: Self.solved4) // empty at bottom-right
+        var board = Board(size: .four, colors: Self.solved4)  // empty at bottom-right
         let before = board
         let movedUp = board.move(.up)
-        #expect(!movedUp) // nothing below the empty slot
+        #expect(!movedUp)  // nothing below the empty slot
         let movedLeft = board.move(.left)
-        #expect(!movedLeft) // nothing to its right
+        #expect(!movedLeft)  // nothing to its right
         #expect(board == before)
         #expect(board.canMove(.down))
         #expect(board.canMove(.right))
@@ -95,7 +96,7 @@ struct BoardTests {
     @Test(arguments: Direction.allCases)
     func moveThenOppositeRestoresBoard(direction: Direction) {
         var colors = Self.solved4
-        colors.swapAt(5, 15) // put the empty slot in the middle so every direction is legal
+        colors.swapAt(5, 15)  // put the empty slot in the middle so every direction is legal
         var board = Board(size: .four, colors: colors)
         let before = board
         let moved = board.move(direction)

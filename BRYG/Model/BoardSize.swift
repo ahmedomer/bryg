@@ -1,5 +1,5 @@
 /// The board sizes a player progresses through. Every size is even so the board splits into four equal quadrants.
-nonisolated enum BoardSize: Int, CaseIterable, Codable, CodingKeyRepresentable, Comparable, Hashable, Identifiable, Sendable {
+nonisolated enum BoardSize: Int, CaseIterable, Identifiable, Sendable {
     case four = 4
     case six = 6
     case eight = 8
@@ -39,7 +39,9 @@ nonisolated enum BoardSize: Int, CaseIterable, Codable, CodingKeyRepresentable, 
         guard let index = all.firstIndex(of: self), index + 1 < all.count else { return nil }
         return all[index + 1]
     }
+}
 
+nonisolated extension BoardSize: Codable, CodingKeyRepresentable, Comparable {
     static func < (lhs: BoardSize, rhs: BoardSize) -> Bool {
         lhs.rawValue < rhs.rawValue
     }

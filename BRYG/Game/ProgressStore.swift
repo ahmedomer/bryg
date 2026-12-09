@@ -47,7 +47,8 @@ final class ProgressStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         if let data = defaults.data(forKey: Self.storageKey),
-           let stored = try? JSONDecoder().decode(Progress.self, from: data) {
+            let stored = try? JSONDecoder().decode(Progress.self, from: data)
+        {
             progress = stored
         } else {
             progress = Progress()

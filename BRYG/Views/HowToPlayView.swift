@@ -22,12 +22,18 @@ struct HowToPlayView: View {
                 step(
                     symbol: "hand.tap",
                     title: "Tap to push a line",
-                    text: "Tap a block in line with the empty space to slide the whole row or column. Each block that moves counts as a move."
+                    text: """
+                        Tap a block in line with the empty space to slide the whole row or column. \
+                        Each block that moves counts as a move.
+                        """
                 )
                 step(
                     symbol: "square.grid.2x2",
                     title: "Sort the colors",
-                    text: "The colored corners around the board show where each color belongs: blue top-left, red top-right, yellow bottom-left, green bottom-right. Fewest moves wins."
+                    text: """
+                        The colored corners around the board show where each color belongs: blue top-left, \
+                        red top-right, yellow bottom-left, green bottom-right. Fewest moves wins.
+                        """
                 )
             }
             .padding(28)

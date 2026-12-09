@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import BRYG
 
 @MainActor
@@ -14,12 +15,14 @@ struct ProgressTests {
 
     /// A 4×4 board one swipe (right) away from solved: a green block sits in the yellow quadrant.
     private func nearlySolvedBoard() -> Board {
-        Board(size: .four, colors: [
-            .blue, .blue, .red, .red,
-            .blue, .blue, .red, .red,
-            .yellow, .green, nil, .green,
-            .yellow, .yellow, .green, .green,
-        ])
+        Board(
+            size: .four,
+            colors: [
+                .blue, .blue, .red, .red,
+                .blue, .blue, .red, .red,
+                .yellow, .green, nil, .green,
+                .yellow, .yellow, .green, .green,
+            ])
     }
 
     @Test func freshProgressUnlocksOnlyTheFirstSize() {

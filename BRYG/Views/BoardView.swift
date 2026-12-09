@@ -97,7 +97,9 @@ struct BoardView: View {
                 let translation = value.translation
                 if hypot(translation.width, translation.height) < tapThreshold {
                     let location = value.startLocation
-                    guard let row = layout.line(at: location.y), let column = layout.line(at: location.x) else { return }
+                    guard let row = layout.line(at: location.y), let column = layout.line(at: location.x) else {
+                        return
+                    }
                     onTap(board.index(row: row, column: column))
                 } else if abs(translation.width) > abs(translation.height) {
                     onSwipe(translation.width > 0 ? .right : .left)

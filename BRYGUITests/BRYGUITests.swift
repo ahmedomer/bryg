@@ -43,7 +43,8 @@ final class BRYGUITests: XCTestCase {
         let cells = colors.enumerated()
             .map { index, color in color.map { #"{"id":\#(index),"color":\#($0)}"# } ?? "null" }
             .joined(separator: ",")
-        let progress = #"{"bestMoves":{},"unlocked":[4],"hasSeenTutorial":true,"savedGames":{"4":{"moves":0,"board":{"size":4,"emptyIndex":10,"cells":[\#(cells)]}}}}"#
+        let progress =
+            #"{"bestMoves":{},"unlocked":[4],"hasSeenTutorial":true,"savedGames":{"4":{"moves":0,"board":{"size":4,"emptyIndex":10,"cells":[\#(cells)]}}}}"#
         let app = launch(progressJSON: progress)
 
         let firstSize = app.buttons["size-4"]
@@ -55,8 +56,9 @@ final class BRYGUITests: XCTestCase {
         board.swipeRight()
 
         XCTAssertTrue(app.staticTexts["New best!"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "6 × 6 unlocked")).firstMatch.exists)
-        sleep(2) // let the confetti settle
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "6 × 6 unlocked")).firstMatch.exists)
+        sleep(2)  // let the confetti settle
         snapshot("05-win")
 
         app.buttons["Play 6 × 6"].tap()
@@ -66,10 +68,11 @@ final class BRYGUITests: XCTestCase {
 
     /// Progress with a few sizes unlocked; run with the simulator in dark mode to capture dark screens.
     func testUnlockedSizes() {
-        let app = launch(progressJSON: #"{"bestMoves":{"4":31},"unlocked":[4,6,8],"hasSeenTutorial":true,"savedGames":{}}"#)
+        let app = launch(
+            progressJSON: #"{"bestMoves":{"4":31},"unlocked":[4,6,8],"hasSeenTutorial":true,"savedGames":{}}"#)
         XCTAssertTrue(app.buttons["size-8"].waitForExistence(timeout: 5))
         snapshot("07-home-unlocked")
-        app.buttons["size-16"].tap() // locked: stays on home
+        app.buttons["size-16"].tap()  // locked: stays on home
         app.buttons["size-8"].tap()
         XCTAssertTrue(app.otherElements["board"].waitForExistence(timeout: 5))
         snapshot("08-game-8x8")
