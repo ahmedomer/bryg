@@ -33,18 +33,11 @@ DEVELOPMENT_TEAM = ABCDE12345
 BRYG_BUNDLE_IDENTIFIER = com.example.bryg
 ```
 
-Your team ID is shown at [developer.apple.com/account](https://developer.apple.com/account) under Membership details.
+Don't set the team in Xcode's Signing & Capabilities tab: that writes it into `project.pbxproj`. Your team ID is shown at [developer.apple.com/account](https://developer.apple.com/account) under Membership details.
 
 ## Project layout
 
-| Folder | Contents |
-|---|---|
-| `BRYG/Model` | The game rules: `Board`, `BlockColor`, `BoardSize`, `Direction`. Pure Swift with no UI code. |
-| `BRYG/Game` | `GameSession` (one play-through) and `ProgressStore` (saved progress). |
-| `BRYG/Views` | SwiftUI screens. |
-| `BRYG/Design` | Colors, logo and shared styles. |
-| `BRYGTests` | Unit tests (Swift Testing). |
-| `BRYGUITests` | UI tests (XCTest). |
+The [README](README.md#project-structure) describes every folder and file, and how the layers fit together. Read [Things that are not obvious](README.md#things-that-are-not-obvious) before your first change.
 
 ## Tests
 
@@ -62,8 +55,8 @@ Use any iPhone simulator you have installed. Changes to the game rules should co
 Formatting is checked with `swift format`, which comes with Xcode. The configuration is in `.swift-format`.
 
 ```sh
-swift format format --in-place --recursive BRYG BRYGTests BRYGUITests   # fix
-swift format lint --strict --recursive BRYG BRYGTests BRYGUITests        # check
+swift format format --in-place --recursive BRYG BRYGTests BRYGUITests scripts   # fix
+swift format lint --strict --recursive BRYG BRYGTests BRYGUITests scripts        # check
 ```
 
 ## Commits and pull requests
