@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(ProgressStore.self) private var progress
     @State private var isShowingHelp = false
+    @State private var isShowingAbout = false
 
     var body: some View {
         ScrollView {
@@ -27,12 +28,16 @@ struct HomeView: View {
         }
         .background(Theme.background)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Button("How to Play", systemImage: "questionmark") { isShowingHelp = true }
+                Button("About", systemImage: "info") { isShowingAbout = true }
             }
         }
         .sheet(isPresented: $isShowingHelp) {
             HowToPlayView()
+        }
+        .sheet(isPresented: $isShowingAbout) {
+            AboutView()
         }
     }
 }

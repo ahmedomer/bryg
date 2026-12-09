@@ -20,6 +20,11 @@ final class BRYGUITests: XCTestCase {
         XCTAssertFalse(app.buttons["size-6"].isEnabled, "6 × 6 starts locked")
         snapshot("02-home")
 
+        app.buttons["About"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["Privacy Policy"].firstMatch.waitForExistence(timeout: 5))
+        snapshot("02b-about")
+        app.buttons["Done"].tap()
+
         firstSize.tap()
         let board = app.otherElements["board"]
         XCTAssertTrue(board.waitForExistence(timeout: 5))
