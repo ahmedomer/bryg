@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check formatting
-        run: swift format lint --strict --recursive BRYG BRYGTests BRYGUITests
+        run: swift format lint --strict --recursive BRYG BRYGTests BRYGUITests scripts
 
   test:
     runs-on: macos-26
