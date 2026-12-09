@@ -27,7 +27,7 @@ struct HowToPlayView: View {
                 step(
                     symbol: "square.grid.2x2",
                     title: "Sort the colors",
-                    text: "Gather blue top-left, red top-right, yellow bottom-left and green bottom-right. Fewest moves wins."
+                    text: "The colored corners around the board show where each color belongs: blue top-left, red top-right, yellow bottom-left, green bottom-right. Fewest moves wins."
                 )
             }
             .padding(28)
@@ -51,7 +51,7 @@ struct HowToPlayView: View {
             Image(systemName: symbol)
                 .font(.title2)
                 .frame(width: 44, height: 44)
-                .background(Theme.surface, in: .rect(cornerRadius: 8, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)

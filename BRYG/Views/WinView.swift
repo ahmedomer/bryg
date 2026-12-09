@@ -37,7 +37,7 @@ struct WinView: View {
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(.quaternary, in: .rect(cornerRadius: 6, style: .continuous))
+                    .background(.quaternary, in: .rect(cornerRadius: 4, style: .continuous))
             }
 
             Spacer(minLength: 0)

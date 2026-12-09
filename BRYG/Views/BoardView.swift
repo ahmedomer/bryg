@@ -8,7 +8,6 @@ struct BoardView: View {
 
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
 
     /// Movement below this distance (in points) counts as a tap rather than a swipe.
     private let tapThreshold: CGFloat = 12
@@ -17,13 +16,20 @@ struct BoardView: View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
             let layout = Layout(side: side, dimension: board.dimension)
-            let tileSide = max(0, layout.cell - max(1, layout.cell * 0.08))
 
             ZStack(alignment: .topLeading) {
-                trays(side: side)
+                ForEach(BlockColor.allCases, id: \.self) { color in
+                    CornerBracket(color: color)
+                        .stroke(color.color, style: StrokeStyle(lineWidth: Layout.bracketWidth, lineJoin: .round))
+                }
+
+                RoundedRectangle(cornerRadius: Theme.tileRadius(for: layout.cell * 2), style: .continuous)
+                    .fill(Theme.surface)
+                    .frame(width: layout.gridSide, height: layout.gridSide)
+                    .offset(x: Layout.inset, y: Layout.inset)
 
                 ForEach(placedTiles) { placed in
-                    TileView(color: placed.tile.color, side: tileSide, showsSymbol: differentiateWithoutColor)
+                    TileView(color: placed.tile.color, side: layout.tileSide, showsSymbol: differentiateWithoutColor)
                         .position(
                             x: layout.center(of: board.column(of: placed.index)),
                             y: layout.center(of: board.row(of: placed.index))
@@ -48,60 +54,40 @@ struct BoardView: View {
         .accessibilityAction(named: "Slide right") { onSwipe(.right) }
     }
 
-    /// Geometry of the board: four trays separated by a gap, each holding half the rows and
-    /// columns of blocks with an even colored margin on every side.
+    /// Geometry of the board: a uniform grid of cells, framed by colored corner brackets.
+    /// Sizes are clamped at zero because the board can be offered no space before its first
+    /// real layout pass, and SwiftUI rejects negative frame sizes.
     private struct Layout {
-        /// Gap between the four trays.
-        static let trayGap: CGFloat = 3
-        /// Colored margin between a tray's edge and its blocks.
-        static let trayPadding: CGFloat = 7
+        /// Thickness of the colored corner brackets.
+        static let bracketWidth: CGFloat = 3
+        /// Space between the brackets and the grid.
+        static let bracketSpacing: CGFloat = 7
+        /// Distance from the board's edge to the grid.
+        static let inset = bracketWidth + bracketSpacing
 
-        let half: CGFloat
+        let dimension: Int
+        let gridSide: CGFloat
         let cell: CGFloat
-        let perTray: Int
+        let tileSide: CGFloat
 
-        /// Sizes are clamped at zero: before the first real layout pass the board can be
-        /// offered no space, and SwiftUI rejects negative frame sizes.
         init(side: CGFloat, dimension: Int) {
-            half = max(0, (side - Self.trayGap) / 2)
-            perTray = dimension / 2
-            cell = max(0, (half - Self.trayPadding * 2) / CGFloat(perTray))
-        }
-
-        /// Origin of the tray holding the given row or column.
-        func trayOrigin(of line: Int) -> CGFloat {
-            line < perTray ? 0 : half + Self.trayGap
+            self.dimension = dimension
+            gridSide = max(0, side - Self.inset * 2)
+            cell = gridSide / CGFloat(dimension)
+            tileSide = max(0, cell - max(1.5, cell * 0.07))
         }
 
         /// Center of a block in the given row or column, along one axis.
         func center(of line: Int) -> CGFloat {
-            trayOrigin(of: line) + Self.trayPadding + (CGFloat(line % perTray) + 0.5) * cell
+            Self.inset + (CGFloat(line) + 0.5) * cell
         }
 
-        /// The row or column under a point along one axis, if it is over a block.
+        /// The row or column under a point along one axis, if it is over the grid.
         func line(at position: CGFloat) -> Int? {
-            let isSecondHalf = position >= half + Self.trayGap / 2
-            let local = position - (isSecondHalf ? half + Self.trayGap : 0) - Self.trayPadding
+            let local = position - Self.inset
             guard cell > 0, local >= 0 else { return nil }
             let index = Int((local / cell).rounded(.down))
-            guard index < perTray else { return nil }
-            return index + (isSecondHalf ? perTray : 0)
-        }
-    }
-
-    /// Four colored trays, one per quadrant, so each color's corner is obvious at a glance.
-    private func trays(side: CGFloat) -> some View {
-        let half = max(0, (side - Layout.trayGap) / 2)
-        let offset = half + Layout.trayGap
-        return ZStack(alignment: .topLeading) {
-            ForEach(BlockColor.allCases, id: \.self) { color in
-                let row = color == .yellow || color == .green ? 1 : 0
-                let column = color == .red || color == .green ? 1 : 0
-                RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
-                    .fill(color.color.opacity(colorScheme == .dark ? 0.32 : 0.26))
-                    .frame(width: half, height: half)
-                    .offset(x: CGFloat(column) * offset, y: CGFloat(row) * offset)
-            }
+            return index < dimension ? index : nil
         }
     }
 
@@ -131,6 +117,36 @@ struct BoardView: View {
         board.cells.enumerated().compactMap { index, tile in
             tile.map { PlacedTile(index: index, tile: $0) }
         }
+    }
+}
+
+/// An L-shaped stroke in one corner of the board, running halfway along both edges.
+/// The four brackets together frame the board and show which corner belongs to which color.
+nonisolated private struct CornerBracket: Shape {
+    let color: BlockColor
+
+    /// Space left between neighboring brackets at the middle of each edge.
+    private let midGap: CGFloat = 12
+    private let radius: CGFloat = 4
+
+    func path(in rect: CGRect) -> Path {
+        let inset = rect.insetBy(dx: 1.5, dy: 1.5)
+        var path = Path()
+        path.move(to: CGPoint(x: inset.midX - midGap / 2, y: inset.minY))
+        path.addLine(to: CGPoint(x: inset.minX + radius, y: inset.minY))
+        path.addArc(
+            tangent1End: CGPoint(x: inset.minX, y: inset.minY),
+            tangent2End: CGPoint(x: inset.minX, y: inset.minY + radius),
+            radius: radius
+        )
+        path.addLine(to: CGPoint(x: inset.minX, y: inset.midY - midGap / 2))
+
+        // The path above is the top-left corner; mirror it into the other three.
+        let flipX = color == .red || color == .green
+        let flipY = color == .yellow || color == .green
+        let transform = CGAffineTransform(translationX: flipX ? rect.width : 0, y: flipY ? rect.height : 0)
+            .scaledBy(x: flipX ? -1 : 1, y: flipY ? -1 : 1)
+        return path.applying(transform)
     }
 }
 

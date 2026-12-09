@@ -3,12 +3,12 @@ import SwiftUI
 enum Theme {
     static let background = Color.appBackground
     static let surface = Color.boardSurface
-    /// Corner radius for cards and containers: crisp rather than bubbly.
-    static let cornerRadius: CGFloat = 10
+    /// Corner radius for cards and containers: just enough to soften the edge.
+    static let cornerRadius: CGFloat = 6
 
-    /// Corner radius for a square block of the given side.
+    /// Corner radius for a square block of the given side: very subtle, never above 3pt.
     static func tileRadius(for side: CGFloat) -> CGFloat {
-        min(side * 0.12, 6)
+        min(side * 0.06, 3)
     }
 }
 
@@ -78,23 +78,63 @@ struct BrandMark: View {
     }
 }
 
-/// "BRYG" set in SF Pro Black, expanded width. Color is left to the brand mark.
+/// "BRYG" as a small, widely tracked logotype. Color is left to the brand mark.
 struct Wordmark: View {
-    var size: CGFloat = 40
+    var size: CGFloat = 15
 
     var body: some View {
         Text(verbatim: "BRYG")
-            .font(.system(size: size, weight: .black))
-            .fontWidth(.expanded)
-            .tracking(size * 0.06)
+            .font(.system(size: size, weight: .semibold))
+            .tracking(size * 0.4)
             .foregroundStyle(.primary)
             .accessibilityLabel("BRYG")
     }
 }
 
+/// The brand mark and wordmark side by side.
+struct Logotype: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            BrandMark(size: 18)
+            Wordmark()
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A board of the given size drawn solved, used as a thumbnail for each level.
+struct BoardGlyph: View {
+    let size: BoardSize
+    var side: CGFloat = 34
+
+    var body: some View {
+        Canvas { context, canvasSize in
+            let dimension = size.dimension
+            let cell = canvasSize.width / CGFloat(dimension)
+            let gap = max(0.5, cell * 0.14)
+            for row in 0..<dimension {
+                for column in 0..<dimension where !(row == dimension - 1 && column == dimension - 1) {
+                    let color = BlockColor.home(row: row, column: column, dimension: dimension)
+                    let rect = CGRect(
+                        x: CGFloat(column) * cell + gap / 2,
+                        y: CGFloat(row) * cell + gap / 2,
+                        width: cell - gap,
+                        height: cell - gap
+                    )
+                    context.fill(Path(rect), with: .color(color.color))
+                }
+            }
+        }
+        .frame(width: side, height: side)
+        .accessibilityHidden(true)
+    }
+}
+
 #Preview {
     VStack(spacing: 24) {
-        BrandMark(size: 96)
-        Wordmark()
+        Logotype()
+        HStack {
+            ForEach(BoardSize.allCases) { BoardGlyph(size: $0) }
+        }
     }
 }

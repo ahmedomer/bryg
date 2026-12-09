@@ -1,33 +1,45 @@
 import SwiftUI
 
 struct HomeView: View {
-    @Environment(ProgressStore.self) private var progress
     @State private var isShowingHelp = false
     @State private var isShowingAbout = false
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 36) {
-                VStack(spacing: 16) {
-                    BrandMark(size: 72)
-                    Wordmark()
-                    Text("Sort the colors. Fewest moves wins.")
+            VStack(alignment: .leading, spacing: 44) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Sort the colors.")
+                        .font(.system(size: 40, weight: .regular))
+                        .tracking(-0.8)
+                    Text("Slide every block into its corner, in as few moves as you can.")
+                        .font(.body)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.top, 24)
 
-                VStack(spacing: 12) {
+                VStack(spacing: 0) {
+                    Divider()
                     ForEach(BoardSize.allCases) { size in
                         SizeRow(size: size)
+                        Divider()
                     }
                 }
             }
-            .padding(24)
-            .frame(maxWidth: 560)
+            .padding(.horizontal, 28)
+            .padding(.top, 28)
+            .padding(.bottom, 40)
+            .frame(maxWidth: 560, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Logotype()
+                    .fixedSize()
+                    .padding(.leading, 8)
+            }
+            .sharedBackgroundVisibility(.hidden)
+
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button("How to Play", systemImage: "questionmark") { isShowingHelp = true }
                 Button("About", systemImage: "info") { isShowingAbout = true }
@@ -49,27 +61,31 @@ private struct SizeRow: View {
     var body: some View {
         let isUnlocked = progress.isUnlocked(size)
         NavigationLink(value: size) {
-            HStack(spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 18) {
+                BoardGlyph(size: size)
+                    .saturation(isUnlocked ? 1 : 0)
+                    .opacity(isUnlocked ? 1 : 0.35)
+
+                VStack(alignment: .leading, spacing: 3) {
                     Text(size.title)
-                        .font(.title3.weight(.bold))
+                        .font(.title3.weight(.medium))
                         .monospacedDigit()
                     Text(subtitle(isUnlocked: isUnlocked))
-                        .font(.subheadline)
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Spacer()
+                .foregroundStyle(isUnlocked ? .primary : .tertiary)
+
+                Spacer(minLength: 12)
+
                 trailing(isUnlocked: isUnlocked)
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius, style: .continuous))
+            .padding(.vertical, 18)
             .contentShape(.rect)
         }
         .accessibilityIdentifier("size-\(size.dimension)")
         .buttonStyle(.plain)
         .disabled(!isUnlocked)
-        .opacity(isUnlocked ? 1 : 0.5)
     }
 
     private func subtitle(isUnlocked: Bool) -> LocalizedStringKey {
@@ -85,20 +101,23 @@ private struct SizeRow: View {
     @ViewBuilder
     private func trailing(isUnlocked: Bool) -> some View {
         if !isUnlocked {
-            Image(systemName: "lock.fill")
-                .foregroundStyle(.secondary)
+            Image(systemName: "lock")
+                .font(.footnote)
+                .foregroundStyle(.tertiary)
         } else if let best = progress.bestMoves(for: size) {
-            VStack(alignment: .trailing, spacing: 0) {
+            VStack(alignment: .trailing, spacing: 1) {
                 Text(best, format: .number)
-                    .font(.headline)
+                    .font(.title3.weight(.medium))
                     .monospacedDigit()
-                Text("BEST")
+                Text("Best")
+                    .textCase(.uppercase)
                     .font(.caption2.weight(.semibold))
-                    .tracking(1)
+                    .tracking(1.2)
                     .foregroundStyle(.secondary)
             }
         } else {
-            Image(systemName: "chevron.right")
+            Image(systemName: "arrow.right")
+                .font(.footnote.weight(.medium))
                 .foregroundStyle(.tertiary)
         }
     }
