@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXContainerItemProxy section */
-		B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */ = {
+		B0B0B0B0B0B0B0B0B0B00018 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B0B0B0B0B0B0B0B0B0B00001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = B0B0B0B0B0B0B0B0B0B00010;
 			remoteInfo = BRYG;
 		};
-		B0B0B0B0B0B0B0B0B0B00018 /* PBXContainerItemProxy */ = {
+		B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B0B0B0B0B0B0B0B0B0B00001 /* Project object */;
 			proxyType = 1;
@@ -24,17 +24,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BRYGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0B0B0B0B0B0B0B0B0B00004 /* BRYG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BRYG.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0B0B0B0B0B0B0B0B0B00005 /* BRYGTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BRYGTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BRYGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BRYGUITests;
-			sourceTree = "<group>";
-		};
 		B0B0B0B0B0B0B0B0B0B00006 /* BRYG */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BRYG;
@@ -45,16 +40,14 @@
 			path = BRYGTests;
 			sourceTree = "<group>";
 		};
+		B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BRYGUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		B0B0B0B0B0B0B0B0B0B00013 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -63,6 +56,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B0B0B0B0B0B0B0B0B0B00016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -95,29 +95,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		B0B0B0B0B0B0B0B0B0B00032 /* BRYGUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */;
-			buildPhases = (
-				B0B0B0B0B0B0B0B0B0B00034 /* Sources */,
-				B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */,
-				B0B0B0B0B0B0B0B0B0B00035 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */,
-			);
-			name = BRYGUITests;
-			packageProductDependencies = (
-			);
-			productName = BRYGUITests;
-			productReference = B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 		B0B0B0B0B0B0B0B0B0B00010 /* BRYG */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00021 /* Build configuration list for PBXNativeTarget "BRYG" */;
@@ -162,6 +139,29 @@
 			productName = BRYGTests;
 			productReference = B0B0B0B0B0B0B0B0B0B00005 /* BRYGTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B0B0B0B0B0B0B0B0B0B00032 /* BRYGUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */;
+			buildPhases = (
+				B0B0B0B0B0B0B0B0B0B00034 /* Sources */,
+				B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */,
+				B0B0B0B0B0B0B0B0B0B00035 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */,
+			);
+			name = BRYGUITests;
+			packageProductDependencies = (
+			);
+			productName = BRYGUITests;
+			productReference = B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -208,13 +208,6 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		B0B0B0B0B0B0B0B0B0B00035 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		B0B0B0B0B0B0B0B0B0B00014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -229,16 +222,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		B0B0B0B0B0B0B0B0B0B00034 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
+		B0B0B0B0B0B0B0B0B0B00035 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
 		B0B0B0B0B0B0B0B0B0B00012 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -253,62 +246,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B0B0B0B0B0B0B0B0B0B00034 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B0B0B0B0B0B0B0B0B0B00010 /* BRYG */;
-			targetProxy = B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */;
-		};
 		B0B0B0B0B0B0B0B0B0B00019 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = B0B0B0B0B0B0B0B0B0B00010 /* BRYG */;
 			targetProxy = B0B0B0B0B0B0B0B0B0B00018 /* PBXContainerItemProxy */;
 		};
+		B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0B0B0B0B0B0B0B0B0B00010 /* BRYG */;
+			targetProxy = B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		B0B0B0B0B0B0B0B0B0B00040 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BRYG;
-			};
-			name = Debug;
-		};
-		B0B0B0B0B0B0B0B0B0B00041 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BRYG;
-			};
-			name = Release;
-		};
 		B0B0B0B0B0B0B0B0B0B00023 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -440,9 +400,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = BRYG;
@@ -479,9 +439,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = BRYG;
@@ -517,8 +477,8 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygTests;
@@ -538,8 +498,8 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygTests;
@@ -554,18 +514,49 @@
 			};
 			name = Release;
 		};
+		B0B0B0B0B0B0B0B0B0B00040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BRYG;
+			};
+			name = Debug;
+		};
+		B0B0B0B0B0B0B0B0B0B00041 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3R62QP3RB;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.brygUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BRYG;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B0B0B0B0B0B0B0B0B0B00040 /* Debug */,
-				B0B0B0B0B0B0B0B0B0B00041 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		B0B0B0B0B0B0B0B0B0B00020 /* Build configuration list for PBXProject "BRYG" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -589,6 +580,15 @@
 			buildConfigurations = (
 				B0B0B0B0B0B0B0B0B0B00027 /* Debug */,
 				B0B0B0B0B0B0B0B0B0B00028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B0B0B0B0B0B0B0B0B00040 /* Debug */,
+				B0B0B0B0B0B0B0B0B0B00041 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
