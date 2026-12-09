@@ -122,7 +122,7 @@ swift format lint --strict --recursive BRYG BRYGTests BRYGUITests scripts       
 
 ### Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `master`, in two jobs:
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`, in two jobs:
 
 - **lint:** runs the formatting check above.
 - **test:** picks an iPhone simulator, waits for it to finish booting, then runs all tests without signing. A failed test is retried once, because freshly booted simulators sometimes refuse the first app launch.
@@ -217,11 +217,11 @@ The app has three layers, and each depends only on the one below it.
 swift scripts/generate-app-icon.swift BRYG/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 ```
 
-**The website is in this repository.** `docs/` is a GitHub Pages site (Settings → Pages → deploy from `master`, folder `/docs`). The in-app links in `AppLinks.swift` point to it, and so does the App Store listing, so keep the URLs working.
+**The website is in this repository.** `docs/` is a GitHub Pages site (Settings → Pages → deploy from `main`, folder `/docs`). The in-app links in `AppLinks.swift` point to it, and so does the App Store listing, so keep the URLs working.
 
 ## Releasing
 
-Maintainers only. Releases go out from `master`.
+Maintainers only. Releases go out from `main`.
 
 1. Update `MARKETING_VERSION` (for example `2.1`) and increment `CURRENT_PROJECT_VERSION`. Both are in the BRYG target's build settings. App Store Connect rejects an upload whose build number it has seen before.
 2. Update "What's New" and any other changed copy in [`appstore/metadata.md`](appstore/metadata.md).

@@ -61,7 +61,7 @@ swift format lint --strict --recursive BRYG BRYGTests BRYGUITests scripts       
 
 ## Commits and pull requests
 
-- Branch from `master` and name branches by change type, for example `feat/undo` or `fix/win-sheet`.
+- Branch from `main` and name branches by change type, for example `feat/undo` or `fix/win-sheet`.
 - Commit titles follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `test:`, `build:`, `chore:` or `refactor:`.
 - Keep pull requests focused, and include screenshots for UI changes.
 - CI checks formatting and runs the tests on every pull request.

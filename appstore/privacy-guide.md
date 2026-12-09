@@ -14,9 +14,9 @@ The pages are in `docs/` and are served by GitHub Pages:
 
 **To publish:**
 
-1. Merge this branch into `master` and push.
+1. Merge this branch into `main` and push.
 2. On GitHub, open the **bryg** repository, then **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `master` and **Folder** to `/docs`, then save.
+3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and **Folder** to `/docs`, then save.
 4. After a minute or two, open the URLs above to confirm they load.
 
 > GitHub Pages needs a **public** repository on the free plan. If you would rather host elsewhere, for example your own website, publish the same text there and change the two URLs in `BRYG/App/AppLinks.swift` and in [metadata.md](metadata.md).
