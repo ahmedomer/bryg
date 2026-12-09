@@ -2,9 +2,13 @@ import SwiftUI
 
 @main
 struct BRYGApp: App {
+    @State private var progress = ProgressStore()
+
     var body: some Scene {
         WindowGroup {
-            Text("BRYG")
+            RootView()
+                .environment(progress)
+                .fontDesign(.rounded)
         }
     }
 }

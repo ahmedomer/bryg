@@ -26,6 +26,13 @@ nonisolated enum BoardSize: Int, CaseIterable, Codable, CodingKeyRepresentable, 
         }
     }
 
+    /// The size that must be solved to unlock this one, if any.
+    var previous: BoardSize? {
+        let all = Self.allCases
+        guard let index = all.firstIndex(of: self), index > 0 else { return nil }
+        return all[index - 1]
+    }
+
     /// The size unlocked by solving this one, if any.
     var next: BoardSize? {
         let all = Self.allCases

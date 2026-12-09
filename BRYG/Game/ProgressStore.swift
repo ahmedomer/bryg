@@ -112,3 +112,15 @@ final class ProgressStore {
         defaults.set(data, forKey: Self.storageKey)
     }
 }
+
+extension ProgressStore {
+    /// An in-memory store for SwiftUI previews.
+    static var preview: ProgressStore {
+        let defaults = UserDefaults(suiteName: "preview")!
+        defaults.removePersistentDomain(forName: "preview")
+        let store = ProgressStore(defaults: defaults)
+        store.markTutorialSeen()
+        _ = store.recordWin(size: .four, moves: 38)
+        return store
+    }
+}
