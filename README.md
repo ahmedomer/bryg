@@ -1,18 +1,56 @@
-<img src="Icon.png" width="85">
+<img src="BRYG/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="BRYG app icon">
 
-BRYG 
-====
+# BRYG
 
-[![](https://linkmaker.itunes.apple.com/images/badges/en-us/badge_appstore-lrg.svg)](https://itunes.apple.com/us/app/bryg-strategy-board-game-colored/id1007459535?mt=8)
+[Download on the App Store](https://apps.apple.com/app/id1007459535)
 
-BRYG (from Blue, Red, Yellow and Green) introduces a game of 255 colored blocks placed randomly on a 16x16 board, leaving exactly one slot unoccupied.
+BRYG (Blue, Red, Yellow, Green) is a minimal sliding-block puzzle. A square board is filled with colored blocks and one empty space. Slide the blocks until every color sits in its own corner, in as few moves as you can.
 
-The gameplay is very simple: Swipe your finger on the screen in a horizontal or vertical direction to move a block onto the unoccupied slot. This counts as a single move. 
+## How to play
 
-Your goal is to move the blocks around the board so that blocks of same color are placed together into their respective corners as labeled on the board.
+- **Swipe** up, down, left or right to slide a block into the empty space.
+- **Tap** a block in the same row or column as the empty space to slide the whole line. Each block that moves counts as one move.
+- Gather **blue** top-left, **red** top-right, **yellow** bottom-left and **green** bottom-right.
 
-Easy! Right? But there’s a catch. You have to solve the puzzle in the least number of moves. There is no time limit, so plan your moves. Challenge your friends to play BRYG and keep your moves to a minimum to make your way up the leaderboard.
+Boards come in five sizes: 4×4, 6×6, 8×8, 12×12 and 16×16. Solving one size unlocks the next. Your best score is kept for each size, and an unfinished game is saved automatically.
 
-If you enjoy playing BRYG, please consider leaving a review.
+Same-colored blocks are interchangeable, so every shuffled board can be solved.
 
-Good luck!
+## Requirements
+
+- Xcode 26 or later
+- iOS 26 or later (iPhone and iPad)
+- No third-party dependencies
+
+## Building
+
+Open `BRYG.xcodeproj`, choose your development team under *Signing & Capabilities*, and run the `BRYG` scheme.
+
+From the command line:
+
+```sh
+xcodebuild -project BRYG.xcodeproj -scheme BRYG \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test
+```
+
+To save a screenshot of every screen the UI tests visit, add `TEST_RUNNER_SCREENSHOTS=/path/to/dir` before the command.
+
+## Project structure
+
+```
+BRYG/
+  App/         App entry point
+  Model/       Pure game logic: Board, BlockColor, BoardSize, Direction, SeededGenerator
+  Game/        GameSession (one play-through) and ProgressStore (persistence)
+  Views/       SwiftUI screens: Root, Home, Game, Board, Tile, Win, How to Play
+  Design/      Theme, colors and brand mark
+  Resources/   Asset catalog and privacy manifest
+BRYGTests/     Unit tests (Swift Testing)
+BRYGUITests/   UI tests (XCTest)
+```
+
+The model has no UI dependencies and is fully covered by unit tests. Progress is stored as versioned JSON (`progress.v1`) in `UserDefaults`. The app collects no data, shows no ads and makes no network requests.
+
+## License
+
+See [LICENSE.md](LICENSE.md).
