@@ -47,6 +47,8 @@ BRYG/
   Resources/   Asset catalog and privacy manifest
 BRYGTests/     Unit tests (Swift Testing)
 BRYGUITests/   UI tests (XCTest)
+appstore/      App Store listing copy and privacy/submission guide
+docs/          Public privacy policy and support pages (GitHub Pages)
 ```
 
 The model has no UI dependencies and is fully covered by unit tests. Progress is stored as versioned JSON (`progress.v1`) in `UserDefaults`. The app collects no data, shows no ads and makes no network requests.
