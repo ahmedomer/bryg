@@ -20,3 +20,6 @@ build/
 
 # Tooling
 *.xcresult
+
+# Local signing overrides
+Config/Signing.local.xcconfig
