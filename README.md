@@ -1,58 +1,72 @@
-<img src="BRYG/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="BRYG app icon">
+<img src="BRYG/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="88" alt="BRYG app icon">
 
 # BRYG
 
+[![CI](https://github.com/ahmedomer/bryg/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedomer/bryg/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
+A minimal sliding puzzle for iPhone and iPad. Slide the blocks until every color sits in its own corner, in as few moves as you can.
+
 [Download on the App Store](https://apps.apple.com/app/id1007459535)
 
-BRYG (Blue, Red, Yellow, Green) is a minimal sliding-block puzzle. A square board is filled with colored blocks and one empty space. Slide the blocks until every color sits in its own corner, in as few moves as you can.
+<p>
+  <img src="docs/images/home.png" width="200" alt="Home screen listing the board sizes">
+  <img src="docs/images/game.png" width="200" alt="An 8 by 8 board in progress">
+  <img src="docs/images/win.png" width="200" alt="The win sheet after solving a board">
+  <img src="docs/images/game-dark.png" width="200" alt="A 4 by 4 board in dark mode">
+</p>
 
 ## How to play
 
 - **Swipe** up, down, left or right to slide a block into the empty space.
 - **Tap** a block in the same row or column as the empty space to slide the whole line. Each block that moves counts as one move.
-- Gather **blue** top-left, **red** top-right, **yellow** bottom-left and **green** bottom-right.
+- The colored corners around the board show where each color belongs: **blue** top-left, **red** top-right, **yellow** bottom-left, **green** bottom-right.
 
-Boards come in five sizes: 4×4, 6×6, 8×8, 12×12 and 16×16. Solving one size unlocks the next. Your best score is kept for each size, and an unfinished game is saved automatically.
+There are five board sizes: 4×4, 6×6, 8×8, 12×12 and 16×16. Solving one unlocks the next, your best score is kept for each, and an unfinished game is saved after every move. Same-colored blocks are interchangeable, so every shuffled board can be solved.
 
-Same-colored blocks are interchangeable, so every shuffled board can be solved.
+## Features
 
-## Requirements
-
-- Xcode 26 or later
-- iOS 26 or later (iPhone and iPad)
+- No ads, accounts, tracking or network access
+- Light and dark mode, iPhone and iPad
+- VoiceOver actions, shapes on blocks for Differentiate Without Color, and Reduce Motion support
 - No third-party dependencies
 
 ## Building
 
-Open `BRYG.xcodeproj`, choose your development team under *Signing & Capabilities*, and run the `BRYG` scheme.
-
-From the command line:
+Requires Xcode 26 or later. Open `BRYG.xcodeproj` and run the `BRYG` scheme on a simulator; no setup is needed. To run on a device, see [Running on your own device](CONTRIBUTING.md#running-on-your-own-device).
 
 ```sh
-xcodebuild -project BRYG.xcodeproj -scheme BRYG \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test
+xcodebuild test -project BRYG.xcodeproj -scheme BRYG \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO
 ```
-
-To save a screenshot of every screen the UI tests visit, add `TEST_RUNNER_SCREENSHOTS=/path/to/dir` before the command.
 
 ## Project structure
 
 ```
 BRYG/
-  App/         App entry point
-  Model/       Pure game logic: Board, BlockColor, BoardSize, Direction, SeededGenerator
-  Game/        GameSession (one play-through) and ProgressStore (persistence)
-  Views/       SwiftUI screens: Root, Home, Game, Board, Tile, Win, How to Play
-  Design/      Theme, colors and brand mark
-  Resources/   Asset catalog and privacy manifest
-BRYGTests/     Unit tests (Swift Testing)
-BRYGUITests/   UI tests (XCTest)
-appstore/      App Store listing copy and privacy/submission guide
-docs/          Public privacy policy and support pages (GitHub Pages)
+  App/          Entry point and public links
+  Model/        Game rules (Board, BlockColor, BoardSize, Direction)
+  Game/         GameSession and ProgressStore
+  Views/        SwiftUI screens
+  Design/       Colors, logo and shared styles
+  Resources/    Asset catalog and privacy manifest
+BRYGTests/      Unit tests (Swift Testing)
+BRYGUITests/    UI tests (XCTest)
+Config/         Signing settings
+appstore/       App Store listing copy and submission guide
+docs/           Website: privacy policy and support (GitHub Pages)
 ```
 
-The model has no UI dependencies and is fully covered by unit tests. Progress is stored as versioned JSON (`progress.v1`) in `UserDefaults`. The app collects no data, shows no ads and makes no network requests.
+The game rules have no UI dependencies and are covered by unit tests. Progress is stored on the device as versioned JSON (`progress.v1`) in `UserDefaults`.
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Privacy
+
+BRYG collects no data. See the [privacy policy](docs/privacy.md).
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+[MIT](LICENSE.md)
