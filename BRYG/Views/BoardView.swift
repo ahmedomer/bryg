@@ -17,7 +17,7 @@ struct BoardView: View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
             let layout = Layout(side: side, dimension: board.dimension)
-            let tileSide = layout.cell - max(1, layout.cell * 0.08)
+            let tileSide = max(0, layout.cell - max(1, layout.cell * 0.08))
 
             ZStack(alignment: .topLeading) {
                 trays(side: side)
@@ -60,10 +60,12 @@ struct BoardView: View {
         let cell: CGFloat
         let perTray: Int
 
+        /// Sizes are clamped at zero: before the first real layout pass the board can be
+        /// offered no space, and SwiftUI rejects negative frame sizes.
         init(side: CGFloat, dimension: Int) {
-            half = (side - Self.trayGap) / 2
+            half = max(0, (side - Self.trayGap) / 2)
             perTray = dimension / 2
-            cell = (half - Self.trayPadding * 2) / CGFloat(perTray)
+            cell = max(0, (half - Self.trayPadding * 2) / CGFloat(perTray))
         }
 
         /// Origin of the tray holding the given row or column.
@@ -80,15 +82,16 @@ struct BoardView: View {
         func line(at position: CGFloat) -> Int? {
             let isSecondHalf = position >= half + Self.trayGap / 2
             let local = position - (isSecondHalf ? half + Self.trayGap : 0) - Self.trayPadding
+            guard cell > 0, local >= 0 else { return nil }
             let index = Int((local / cell).rounded(.down))
-            guard local >= 0, index < perTray else { return nil }
+            guard index < perTray else { return nil }
             return index + (isSecondHalf ? perTray : 0)
         }
     }
 
     /// Four colored trays, one per quadrant, so each color's corner is obvious at a glance.
     private func trays(side: CGFloat) -> some View {
-        let half = (side - Layout.trayGap) / 2
+        let half = max(0, (side - Layout.trayGap) / 2)
         let offset = half + Layout.trayGap
         return ZStack(alignment: .topLeading) {
             ForEach(BlockColor.allCases, id: \.self) { color in
