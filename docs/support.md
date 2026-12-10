@@ -29,4 +29,4 @@ No. See the [Privacy Policy](privacy.html).
 
 Email [support@ahmedo.dev](mailto:support@ahmedo.dev) with any question about BRYG.
 
-Found a bug or have a suggestion? You can also [open an issue on GitHub](https://github.com/ahmedomer/bryg/issues).
+Found a bug? You can also [report it on GitHub](https://github.com/ahmedomer/bryg/issues).

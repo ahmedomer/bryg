@@ -7,8 +7,6 @@
 
 A minimal sliding puzzle for iPhone and iPad. Slide the blocks until every color sits in its own corner, in as few moves as you can.
 
-[Download on the App Store](https://apps.apple.com/app/id1007459535)
-
 <p>
   <img src="docs/images/home.png" width="200" alt="Home screen listing the board sizes">
   <img src="docs/images/game.png" width="200" alt="An 8 by 8 board in progress">
@@ -171,7 +169,7 @@ appstore/
 ├── metadata.md                App Store name, subtitle, keywords, description and review notes
 ├── privacy-guide.md           How to publish the privacy policy and fill in App Store Connect
 └── screenshots/               Generated App Store screenshots (git-ignored)
-.github/                       CI workflow, issue forms and pull request template
+.github/                       CI workflow, Dependabot, bug report form and pull request template
 .swift-format, .editorconfig   Code style
 ```
 
@@ -236,7 +234,7 @@ The privacy label stays "Data Not Collected" as long as the app makes no network
 
 ## Contributing
 
-Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the project principles, branch and commit naming, and what to include in a pull request.
+This is a personal project. Bug reports are welcome, but I'm not accepting pull requests right now. [CONTRIBUTING.md](CONTRIBUTING.md) covers the project principles, setup, tests, code style, and branch and commit naming.
 
 ## Privacy
 
