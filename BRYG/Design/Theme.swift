@@ -31,15 +31,6 @@ extension BlockColor {
         }
     }
 
-    var name: String {
-        switch self {
-        case .blue: "Blue"
-        case .red: "Red"
-        case .yellow: "Yellow"
-        case .green: "Green"
-        }
-    }
-
     /// Shape shown on tiles when the system "Differentiate Without Color" setting is on.
     var symbol: String {
         switch self {
