@@ -98,7 +98,7 @@ Use any simulator you have; `xcrun simctl list devices available` lists them. `-
 | Target | Framework | Covers |
 |---|---|---|
 | `BRYGTests` | Swift Testing | Board generation, moves, line slides, solving, seeded generation, progress persistence and unlocking |
-| `BRYGUITests` | XCTest | First launch and tutorial, About screen, playing a board, solving a board and unlocking the next size, locked sizes |
+| `BRYGUITests` | XCTest | First launch and tutorial, About screen, playing a board, solving a board and unlocking the next size, locked sizes. `AppStoreScreenshots` captures the App Store screens and only runs when a screenshot folder is set (see [Releasing](#releasing)). |
 
 To save screenshots of each screen the UI tests visit, set a folder:
 
@@ -107,7 +107,7 @@ mkdir -p /tmp/bryg-shots
 TEST_RUNNER_SCREENSHOTS=/tmp/bryg-shots xcodebuild test ... -only-testing:BRYGUITests
 ```
 
-`xcodebuild` passes environment variables that start with `TEST_RUNNER_` to the test runner with the prefix removed, so the tests read `SCREENSHOTS`. For dark-mode screenshots, run `xcrun simctl ui booted appearance dark` first.
+`xcodebuild` passes environment variables that start with `TEST_RUNNER_` to the test runner with the prefix removed, so the tests read `SCREENSHOTS`. Setting it also runs the `AppStoreScreenshots` captures. For dark-mode screenshots, run `xcrun simctl ui booted appearance dark` and then restart the simulator: some simulator versions only apply the change at boot.
 
 ### Formatting
 
