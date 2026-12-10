@@ -21,7 +21,7 @@ The pages are in `docs/` and are served by GitHub Pages:
 
 > GitHub Pages needs a **public** repository on the free plan. If you would rather host elsewhere, for example your own website, publish the same text there and change the two URLs in `BRYG/App/AppLinks.swift` and in [metadata.md](metadata.md).
 
-**Contact details:** the pages point to GitHub Issues for contact. If you would like people to email you, add an address to the *Contact* sections of `docs/privacy.md` and `docs/support.md`. Your support URL must offer a way to reach you.
+**Contact details:** both pages list support@ahmedo.dev, and the support page also links to GitHub Issues for bug reports. Your support URL must offer a way to reach you, so keep that address working.
 
 ## 2. Link it inside the app
 

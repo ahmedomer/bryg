@@ -45,4 +45,4 @@ If this policy changes, the new version will be posted on this page with a new e
 
 ## Contact
 
-Questions about this policy can be sent through the [BRYG support page](support.html).
+Questions about this policy can be sent to [support@ahmedo.dev](mailto:support@ahmedo.dev).

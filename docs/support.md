@@ -27,4 +27,6 @@ No. See the [Privacy Policy](privacy.html).
 
 ## Contact
 
-Found a bug or have a suggestion? [Open an issue on GitHub](https://github.com/ahmedomer/bryg/issues).
+Email [support@ahmedo.dev](mailto:support@ahmedo.dev) with any question about BRYG.
+
+Found a bug or have a suggestion? You can also [open an issue on GitHub](https://github.com/ahmedomer/bryg/issues).
