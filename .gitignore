@@ -21,6 +21,9 @@ build/
 # Tooling
 *.xcresult
 
+# Generated App Store screenshots (scripts/app-store-screenshots.sh)
+appstore/screenshots/
+
 # Local signing overrides
 Config/Signing.local.xcconfig
 
