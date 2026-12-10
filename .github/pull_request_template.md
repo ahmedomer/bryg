@@ -8,6 +8,6 @@
 
 ## Checklist
 
-- [ ] `swift format lint --strict -r BRYG BRYGTests BRYGUITests` passes
+- [ ] `swift format lint --strict --recursive BRYG BRYGTests BRYGUITests scripts` passes
 - [ ] Unit and UI tests pass
 - [ ] The commit title follows [Conventional Commits](https://www.conventionalcommits.org)
