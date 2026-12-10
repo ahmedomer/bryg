@@ -58,8 +58,7 @@ final class BRYGUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["New best!"].waitForExistence(timeout: 5))
         XCTAssertTrue(
             app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "6 × 6 unlocked")).firstMatch.exists)
-        sleep(2)  // let the confetti settle
-        snapshot("05-win")
+        snapshot("05-win", settling: 2)  // let the confetti settle
 
         app.buttons["Play 6 × 6"].tap()
         XCTAssertTrue(app.navigationBars["6 × 6"].waitForExistence(timeout: 5))
@@ -90,14 +89,20 @@ final class BRYGUITests: XCTestCase {
         return app
     }
 
-    private func snapshot(_ name: String) {
+    /// Attaches a screenshot to the test result, and also saves it as a PNG when `SCREENSHOTS` is set.
+    /// `settling` waits for animations first, but only when saving, so normal runs stay fast.
+    private func snapshot(_ name: String, settling delay: TimeInterval = 0) {
+        let directory = ProcessInfo.processInfo.environment["SCREENSHOTS"]
+        if directory != nil, delay > 0 {
+            Thread.sleep(forTimeInterval: delay)
+        }
         let screenshot = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
 
-        if let directory = ProcessInfo.processInfo.environment["SCREENSHOTS"] {
+        if let directory {
             let url = URL(fileURLWithPath: directory).appendingPathComponent("\(name).png")
             try? screenshot.pngRepresentation.write(to: url)
         }
