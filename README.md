@@ -156,16 +156,19 @@ BRYG/
     ├── Assets.xcassets        App icon, accent color, block and background colors (light and dark)
     └── PrivacyInfo.xcprivacy  Privacy manifest: no tracking, no data collected, UserDefaults reason CA92.1
 BRYGTests/                     Unit tests: BoardTests, ProgressTests
-BRYGUITests/                   UI tests that drive the app on a simulator
+BRYGUITests/                   UI tests that drive the app on a simulator, plus the App Store screen captures
 BRYG.xcodeproj/                Project, plus the shared BRYG scheme in xcshareddata/
 Config/
 └── Signing.xcconfig           Team and bundle identifier; includes the git-ignored Signing.local.xcconfig
 scripts/
-└── generate-app-icon.swift    Draws AppIcon.png from code
+├── generate-app-icon.swift    Draws AppIcon.png from code
+├── app-store-screenshots.sh   Captures the app on the simulators and builds the App Store screenshots
+└── app-store-screenshots.swift  Lays out each screenshot: headline, brand color and device frame
 docs/                          GitHub Pages site: home, privacy policy, support, README screenshots
 appstore/
 ├── metadata.md                App Store name, subtitle, keywords, description and review notes
-└── privacy-guide.md           How to publish the privacy policy and fill in App Store Connect
+├── privacy-guide.md           How to publish the privacy policy and fill in App Store Connect
+└── screenshots/               Generated App Store screenshots (git-ignored)
 .github/                       CI workflow, Dependabot, bug report form and pull request template
 .swift-format, .editorconfig   Code style
 ```
@@ -223,8 +226,9 @@ Maintainers only. Releases go out from `main`.
 
 1. Update `MARKETING_VERSION` (for example `2.1`) and increment `CURRENT_PROJECT_VERSION`. Both are in the BRYG target's build settings. App Store Connect rejects an upload whose build number it has seen before.
 2. Update "What's New" and any other changed copy in [`appstore/metadata.md`](appstore/metadata.md).
-3. In Xcode, choose **Product → Archive** with a real team set in `Config/Signing.local.xcconfig`, then **Validate** and **Distribute** from the Organizer.
-4. Tag the release: `git tag v2.1 && git push --tags`.
+3. If the app looks different, regenerate the screenshots with `scripts/app-store-screenshots.sh` (about four minutes) and upload them from `appstore/screenshots/`. Headlines and colors are in `scripts/app-store-screenshots.swift`.
+4. In Xcode, choose **Product → Archive** with a real team set in `Config/Signing.local.xcconfig`, then **Validate** and **Distribute** from the Organizer.
+5. Tag the release: `git tag v2.1 && git push --tags`.
 
 The privacy label stays "Data Not Collected" as long as the app makes no network requests and stores nothing outside the device. [`appstore/privacy-guide.md`](appstore/privacy-guide.md) covers the App Store Connect forms.
 

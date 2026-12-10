@@ -7,6 +7,8 @@ struct WinView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Height of the content, measured so the sheet fits it exactly.
+    @State private var contentHeight: CGFloat?
 
     var body: some View {
         VStack(spacing: 20) {
@@ -40,8 +42,6 @@ struct WinView: View {
                     .background(.quaternary, in: .rect(cornerRadius: 4, style: .continuous))
             }
 
-            Spacer(minLength: 0)
-
             VStack(spacing: 12) {
                 if let next = result.size.next {
                     Button {
@@ -61,9 +61,18 @@ struct WinView: View {
                 .buttonStyle(.glass)
             }
             .controlSize(.large)
+            .padding(.top, 8)
         }
         .padding(24)
-        .presentationDetents([.medium])
+        .fixedSize(horizontal: false, vertical: true)
+        .onGeometryChange(for: CGFloat.self) {
+            $0.size.height
+        } action: {
+            contentHeight = $0
+        }
+        // A fixed detent such as .medium is too short on iPad and cuts off the buttons,
+        // so fit the sheet to the measured content instead.
+        .presentationDetents(contentHeight.map { [.height($0)] } ?? [.medium])
         .presentationDragIndicator(.visible)
     }
 }
