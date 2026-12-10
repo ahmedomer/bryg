@@ -168,7 +168,7 @@ docs/                          GitHub Pages site: home, privacy policy, support,
 appstore/
 ├── metadata.md                App Store name, subtitle, keywords, description and review notes
 └── privacy-guide.md           How to publish the privacy policy and fill in App Store Connect
-.github/                       CI workflow, issue forms and pull request template
+.github/                       CI workflow, Dependabot, issue forms and pull request template
 .swift-format, .editorconfig   Code style
 ```
 
