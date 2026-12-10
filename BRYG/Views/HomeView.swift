@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct HomeView: View {
+    var onSelect: (BoardSize) -> Void
+
     @State private var isShowingHelp = false
     @State private var isShowingAbout = false
 
@@ -20,7 +22,7 @@ struct HomeView: View {
                 VStack(spacing: 0) {
                     Divider()
                     ForEach(BoardSize.allCases) { size in
-                        SizeRow(size: size)
+                        SizeRow(size: size) { onSelect(size) }
                         Divider()
                     }
                 }
@@ -56,11 +58,12 @@ struct HomeView: View {
 
 private struct SizeRow: View {
     let size: BoardSize
+    var action: () -> Void
     @Environment(ProgressStore.self) private var progress
 
     var body: some View {
         let isUnlocked = progress.isUnlocked(size)
-        NavigationLink(value: size) {
+        Button(action: action) {
             HStack(spacing: 18) {
                 BoardGlyph(size: size)
                     .saturation(isUnlocked ? 1 : 0)
@@ -125,7 +128,7 @@ private struct SizeRow: View {
 
 #Preview {
     NavigationStack {
-        HomeView()
+        HomeView(onSelect: { _ in })
     }
     .environment(ProgressStore.preview)
 }

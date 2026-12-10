@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct GameView: View {
-    @State private var session: GameSession
+    @Bindable var session: GameSession
     var onNext: (BoardSize) -> Void
 
     @Environment(ProgressStore.self) private var progress
@@ -9,11 +9,6 @@ struct GameView: View {
     @State private var isShowingHelp = false
     /// Set by the win sheet; acted on once the sheet has fully dismissed so navigation isn't dropped.
     @State private var pendingNext: BoardSize?
-
-    init(session: GameSession, onNext: @escaping (BoardSize) -> Void) {
-        _session = State(initialValue: session)
-        self.onNext = onNext
-    }
 
     var body: some View {
         VStack(spacing: 24) {

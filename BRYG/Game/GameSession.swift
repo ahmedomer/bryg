@@ -62,3 +62,14 @@ final class GameSession {
         }
     }
 }
+
+/// Sessions are navigation values. Two sessions are equal only if they are the same object.
+extension GameSession: Hashable {
+    nonisolated static func == (lhs: GameSession, rhs: GameSession) -> Bool {
+        lhs === rhs
+    }
+
+    nonisolated func hash(into hasher: inout Hasher) {
+        hasher.combine(ObjectIdentifier(self))
+    }
+}
