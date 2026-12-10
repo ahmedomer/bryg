@@ -3,343 +3,322 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		A0CD0ABE980B2B1A91594F58 /* libPods.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6085F06744CBA736567796A9 /* libPods.a */; };
-		CC0097E71BBAAE2000F13CE5 /* ReplayKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0097E61BBAAE2000F13CE5 /* ReplayKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		CC26A18D1B887CEC00055509 /* BRYGUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = CC26A18C1B887CEC00055509 /* BRYGUtilities.m */; };
-		CC34B6811B33062600BBECBC /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC34B6801B33062600BBECBC /* GameKit.framework */; };
-		CC555FFA1B337D8C00217B03 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = CC555FF91B337D8C00217B03 /* Settings.bundle */; };
-		CC6D47AC1B33DD74009FFF83 /* BRYGBoardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CC6D47A51B33DD74009FFF83 /* BRYGBoardViewController.m */; };
-		CC6D47AD1B33DD74009FFF83 /* BRYGNotificationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CC6D47A71B33DD74009FFF83 /* BRYGNotificationViewController.m */; };
-		CC6D47AF1B33DD74009FFF83 /* BRYGWelcomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CC6D47AB1B33DD74009FFF83 /* BRYGWelcomeViewController.m */; };
-		CCD40AD31B3083F20076DAF6 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = CCD40AD21B3083F20076DAF6 /* main.m */; };
-		CCD40AD61B3083F20076DAF6 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CCD40AD51B3083F20076DAF6 /* AppDelegate.m */; };
-		CCD40ADC1B3083F20076DAF6 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CCD40ADA1B3083F20076DAF6 /* Main.storyboard */; };
-		CCD40ADE1B3083F20076DAF6 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCD40ADD1B3083F20076DAF6 /* Images.xcassets */; };
-		CCD40AE11B3083F20076DAF6 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = CCD40ADF1B3083F20076DAF6 /* LaunchScreen.xib */; };
-		CCFED58B1B32C0B40060D55F /* UIImageEffects.m in Sources */ = {isa = PBXBuildFile; fileRef = CCFED58A1B32C0B40060D55F /* UIImageEffects.m */; };
-/* End PBXBuildFile section */
+/* Begin PBXContainerItemProxy section */
+		B0B0B0B0B0B0B0B0B0B00018 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0B0B0B0B0B0B0B0B0B00001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0B0B0B0B0B0B0B0B0B00010;
+			remoteInfo = BRYG;
+		};
+		B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0B0B0B0B0B0B0B0B0B00001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0B0B0B0B0B0B0B0B0B00010;
+			remoteInfo = BRYG;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		6085F06744CBA736567796A9 /* libPods.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libPods.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		A6C39C49F9BB56AE438CD35A /* Pods.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = Pods.release.xcconfig; path = "Pods/Target Support Files/Pods/Pods.release.xcconfig"; sourceTree = "<group>"; };
-		CC0097E61BBAAE2000F13CE5 /* ReplayKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ReplayKit.framework; path = System/Library/Frameworks/ReplayKit.framework; sourceTree = SDKROOT; };
-		CC0DE1F31B88E6A3004D0AFB /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
-		CC26A18B1B887CEC00055509 /* BRYGUtilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BRYGUtilities.h; path = Classes/BRYGUtilities.h; sourceTree = "<group>"; };
-		CC26A18C1B887CEC00055509 /* BRYGUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BRYGUtilities.m; path = Classes/BRYGUtilities.m; sourceTree = "<group>"; };
-		CC34B6801B33062600BBECBC /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
-		CC555FF91B337D8C00217B03 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
-		CC6D47A41B33DD74009FFF83 /* BRYGBoardViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BRYGBoardViewController.h; path = Classes/BRYGBoardViewController.h; sourceTree = "<group>"; };
-		CC6D47A51B33DD74009FFF83 /* BRYGBoardViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BRYGBoardViewController.m; path = Classes/BRYGBoardViewController.m; sourceTree = "<group>"; };
-		CC6D47A61B33DD74009FFF83 /* BRYGNotificationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BRYGNotificationViewController.h; path = Classes/BRYGNotificationViewController.h; sourceTree = "<group>"; };
-		CC6D47A71B33DD74009FFF83 /* BRYGNotificationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BRYGNotificationViewController.m; path = Classes/BRYGNotificationViewController.m; sourceTree = "<group>"; };
-		CC6D47AA1B33DD74009FFF83 /* BRYGWelcomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BRYGWelcomeViewController.h; path = Classes/BRYGWelcomeViewController.h; sourceTree = "<group>"; };
-		CC6D47AB1B33DD74009FFF83 /* BRYGWelcomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BRYGWelcomeViewController.m; path = Classes/BRYGWelcomeViewController.m; sourceTree = "<group>"; };
-		CCD40ACD1B3083F20076DAF6 /* BRYG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BRYG.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CCD40AD11B3083F20076DAF6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		CCD40AD21B3083F20076DAF6 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		CCD40AD41B3083F20076DAF6 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
-		CCD40AD51B3083F20076DAF6 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
-		CCD40ADB1B3083F20076DAF6 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		CCD40ADD1B3083F20076DAF6 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
-		CCD40AE01B3083F20076DAF6 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		CCFED5891B32C0B40060D55F /* UIImageEffects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = UIImageEffects.h; path = External/UIImageEffects.h; sourceTree = "<group>"; };
-		CCFED58A1B32C0B40060D55F /* UIImageEffects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = UIImageEffects.m; path = External/UIImageEffects.m; sourceTree = "<group>"; };
-		E15016BF4A81EE0B32FC3885 /* Pods.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = Pods.debug.xcconfig; path = "Pods/Target Support Files/Pods/Pods.debug.xcconfig"; sourceTree = "<group>"; };
+		B0B0B0B0B0B0B0B0B0B00050 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		B0B0B0B0B0B0B0B0B0B00004 /* BRYG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BRYG.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B0B0B0B0B0B0B0B0B00005 /* BRYGTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BRYGTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BRYGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B0B0B0B0B0B0B0B0B0B00006 /* BRYG */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BRYG;
+			sourceTree = "<group>";
+		};
+		B0B0B0B0B0B0B0B0B0B00007 /* BRYGTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BRYGTests;
+			sourceTree = "<group>";
+		};
+		B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BRYGUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		CCD40ACA1B3083F20076DAF6 /* Frameworks */ = {
+		B0B0B0B0B0B0B0B0B0B00013 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC0097E71BBAAE2000F13CE5 /* ReplayKit.framework in Frameworks */,
-				CC34B6811B33062600BBECBC /* GameKit.framework in Frameworks */,
-				A0CD0ABE980B2B1A91594F58 /* libPods.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		2F4AB96B71C2EAB62C3320DC /* Frameworks */ = {
+		B0B0B0B0B0B0B0B0B0B00051 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				CC0097E61BBAAE2000F13CE5 /* ReplayKit.framework */,
-				CC0DE1F31B88E6A3004D0AFB /* iAd.framework */,
-				CC34B6801B33062600BBECBC /* GameKit.framework */,
-				6085F06744CBA736567796A9 /* libPods.a */,
+				B0B0B0B0B0B0B0B0B0B00050 /* Signing.xcconfig */,
 			);
-			name = Frameworks;
+			path = Config;
 			sourceTree = "<group>";
 		};
-		5185B455CA1CB3F31BF8EEC9 /* Pods */ = {
+		B0B0B0B0B0B0B0B0B0B00002 = {
 			isa = PBXGroup;
 			children = (
-				E15016BF4A81EE0B32FC3885 /* Pods.debug.xcconfig */,
-				A6C39C49F9BB56AE438CD35A /* Pods.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
-		CCD40AC41B3083F20076DAF6 = {
-			isa = PBXGroup;
-			children = (
-				CCD40ACF1B3083F20076DAF6 /* BRYG */,
-				CCD40ACE1B3083F20076DAF6 /* Products */,
-				5185B455CA1CB3F31BF8EEC9 /* Pods */,
-				2F4AB96B71C2EAB62C3320DC /* Frameworks */,
+				B0B0B0B0B0B0B0B0B0B00051 /* Config */,
+				B0B0B0B0B0B0B0B0B0B00006 /* BRYG */,
+				B0B0B0B0B0B0B0B0B0B00007 /* BRYGTests */,
+				B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */,
+				B0B0B0B0B0B0B0B0B0B00003 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		CCD40ACE1B3083F20076DAF6 /* Products */ = {
+		B0B0B0B0B0B0B0B0B0B00003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CCD40ACD1B3083F20076DAF6 /* BRYG.app */,
+				B0B0B0B0B0B0B0B0B0B00004 /* BRYG.app */,
+				B0B0B0B0B0B0B0B0B0B00005 /* BRYGTests.xctest */,
+				B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		CCD40ACF1B3083F20076DAF6 /* BRYG */ = {
-			isa = PBXGroup;
-			children = (
-				CC6D47A41B33DD74009FFF83 /* BRYGBoardViewController.h */,
-				CC6D47A51B33DD74009FFF83 /* BRYGBoardViewController.m */,
-				CC6D47A61B33DD74009FFF83 /* BRYGNotificationViewController.h */,
-				CC6D47A71B33DD74009FFF83 /* BRYGNotificationViewController.m */,
-				CC26A18B1B887CEC00055509 /* BRYGUtilities.h */,
-				CC26A18C1B887CEC00055509 /* BRYGUtilities.m */,
-				CC6D47AA1B33DD74009FFF83 /* BRYGWelcomeViewController.h */,
-				CC6D47AB1B33DD74009FFF83 /* BRYGWelcomeViewController.m */,
-				CCD40ADD1B3083F20076DAF6 /* Images.xcassets */,
-				CCD40ADF1B3083F20076DAF6 /* LaunchScreen.xib */,
-				CCD40ADA1B3083F20076DAF6 /* Main.storyboard */,
-				CCFED58C1B32C0B90060D55F /* External */,
-				CCD40AD01B3083F20076DAF6 /* Supporting Files */,
-			);
-			path = BRYG;
-			sourceTree = "<group>";
-		};
-		CCD40AD01B3083F20076DAF6 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				CCD40AD41B3083F20076DAF6 /* AppDelegate.h */,
-				CCD40AD51B3083F20076DAF6 /* AppDelegate.m */,
-				CCD40AD11B3083F20076DAF6 /* Info.plist */,
-				CCD40AD21B3083F20076DAF6 /* main.m */,
-				CC555FF91B337D8C00217B03 /* Settings.bundle */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		CCFED58C1B32C0B90060D55F /* External */ = {
-			isa = PBXGroup;
-			children = (
-				CCFED5891B32C0B40060D55F /* UIImageEffects.h */,
-				CCFED58A1B32C0B40060D55F /* UIImageEffects.m */,
-			);
-			name = External;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CCD40ACC1B3083F20076DAF6 /* BRYG */ = {
+		B0B0B0B0B0B0B0B0B0B00010 /* BRYG */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CCD40AF01B3083F30076DAF6 /* Build configuration list for PBXNativeTarget "BRYG" */;
+			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00021 /* Build configuration list for PBXNativeTarget "BRYG" */;
 			buildPhases = (
-				3F4FB5C393FAA0BC17C1CFC5 /* Check Pods Manifest.lock */,
-				CC555FFB1B337E1200217B03 /* ShellScript */,
-				CCD40AC91B3083F20076DAF6 /* Sources */,
-				CCD40ACA1B3083F20076DAF6 /* Frameworks */,
-				CCD40ACB1B3083F20076DAF6 /* Resources */,
-				07BF9988B23F0AE1F2AB6C56 /* Copy Pods Resources */,
-				CC1699AD1B31925C00F1EADF /* ShellScript */,
+				B0B0B0B0B0B0B0B0B0B00012 /* Sources */,
+				B0B0B0B0B0B0B0B0B0B00013 /* Frameworks */,
+				B0B0B0B0B0B0B0B0B0B00014 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				B0B0B0B0B0B0B0B0B0B00006 /* BRYG */,
+			);
 			name = BRYG;
+			packageProductDependencies = (
+			);
 			productName = BRYG;
-			productReference = CCD40ACD1B3083F20076DAF6 /* BRYG.app */;
+			productReference = B0B0B0B0B0B0B0B0B0B00004 /* BRYG.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B0B0B0B0B0B0B0B0B0B00011 /* BRYGTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00022 /* Build configuration list for PBXNativeTarget "BRYGTests" */;
+			buildPhases = (
+				B0B0B0B0B0B0B0B0B0B00015 /* Sources */,
+				B0B0B0B0B0B0B0B0B0B00016 /* Frameworks */,
+				B0B0B0B0B0B0B0B0B0B00017 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0B0B0B0B0B0B0B0B0B00019 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0B0B0B0B0B0B0B0B0B00007 /* BRYGTests */,
+			);
+			name = BRYGTests;
+			packageProductDependencies = (
+			);
+			productName = BRYGTests;
+			productReference = B0B0B0B0B0B0B0B0B0B00005 /* BRYGTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B0B0B0B0B0B0B0B0B0B00032 /* BRYGUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */;
+			buildPhases = (
+				B0B0B0B0B0B0B0B0B0B00034 /* Sources */,
+				B0B0B0B0B0B0B0B0B0B00033 /* Frameworks */,
+				B0B0B0B0B0B0B0B0B0B00035 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0B0B0B0B0B0B0B0B0B00031 /* BRYGUITests */,
+			);
+			name = BRYGUITests;
+			packageProductDependencies = (
+			);
+			productName = BRYGUITests;
+			productReference = B0B0B0B0B0B0B0B0B0B00030 /* BRYGUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		CCD40AC51B3083F20076DAF6 /* Project object */ = {
+		B0B0B0B0B0B0B0B0B0B00001 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0700;
-				ORGANIZATIONNAME = "Ahmed Omer";
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
-					CCD40ACC1B3083F20076DAF6 = {
-						CreatedOnToolsVersion = 6.3.2;
-						DevelopmentTeam = Q3R62QP3RB;
-						SystemCapabilities = {
-							com.apple.GameCenter = {
-								enabled = 1;
-							};
-						};
+					B0B0B0B0B0B0B0B0B0B00010 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					B0B0B0B0B0B0B0B0B0B00011 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = B0B0B0B0B0B0B0B0B0B00010;
+					};
+					B0B0B0B0B0B0B0B0B0B00032 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = B0B0B0B0B0B0B0B0B0B00010;
 					};
 				};
 			};
-			buildConfigurationList = CCD40AC81B3083F20076DAF6 /* Build configuration list for PBXProject "BRYG" */;
-			compatibilityVersion = "Xcode 3.2";
-			developmentRegion = English;
+			buildConfigurationList = B0B0B0B0B0B0B0B0B0B00020 /* Build configuration list for PBXProject "BRYG" */;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = CCD40AC41B3083F20076DAF6;
-			productRefGroup = CCD40ACE1B3083F20076DAF6 /* Products */;
+			mainGroup = B0B0B0B0B0B0B0B0B0B00002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B0B0B0B0B0B0B0B0B0B00003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CCD40ACC1B3083F20076DAF6 /* BRYG */,
+				B0B0B0B0B0B0B0B0B0B00010 /* BRYG */,
+				B0B0B0B0B0B0B0B0B0B00011 /* BRYGTests */,
+				B0B0B0B0B0B0B0B0B0B00032 /* BRYGUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		CCD40ACB1B3083F20076DAF6 /* Resources */ = {
+		B0B0B0B0B0B0B0B0B0B00014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC555FFA1B337D8C00217B03 /* Settings.bundle in Resources */,
-				CCD40ADC1B3083F20076DAF6 /* Main.storyboard in Resources */,
-				CCD40AE11B3083F20076DAF6 /* LaunchScreen.xib in Resources */,
-				CCD40ADE1B3083F20076DAF6 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00017 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00035 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		07BF9988B23F0AE1F2AB6C56 /* Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Copy Pods Resources";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods/Pods-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		3F4FB5C393FAA0BC17C1CFC5 /* Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Check Pods Manifest.lock";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
-			showEnvVarsInLog = 0;
-		};
-		CC1699AD1B31925C00F1EADF /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Fabric/Fabric.framework/run\" 0af296d4e8c2add777363667426846198a5b9584 0e9b3c691c1b319cc222e6e16429282605fb78ec5a2593b11d52fb4ff254d5a4";
-		};
-		CC555FFB1B337E1200217B03 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "buildPlist=\"BRYG/Info.plist\"\nBuildDate=$(date +\"%m-%d-%Y %r\")\n/usr/libexec/PlistBuddy -c \"Set :BuildDate $BuildDate\" $buildPlist";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
-		CCD40AC91B3083F20076DAF6 /* Sources */ = {
+		B0B0B0B0B0B0B0B0B0B00012 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CCD40AD61B3083F20076DAF6 /* AppDelegate.m in Sources */,
-				CCD40AD31B3083F20076DAF6 /* main.m in Sources */,
-				CCFED58B1B32C0B40060D55F /* UIImageEffects.m in Sources */,
-				CC6D47AD1B33DD74009FFF83 /* BRYGNotificationViewController.m in Sources */,
-				CC26A18D1B887CEC00055509 /* BRYGUtilities.m in Sources */,
-				CC6D47AC1B33DD74009FFF83 /* BRYGBoardViewController.m in Sources */,
-				CC6D47AF1B33DD74009FFF83 /* BRYGWelcomeViewController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B0B0B0B0B0B0B0B0B00034 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		CCD40ADA1B3083F20076DAF6 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				CCD40ADB1B3083F20076DAF6 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
+/* Begin PBXTargetDependency section */
+		B0B0B0B0B0B0B0B0B0B00019 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0B0B0B0B0B0B0B0B0B00010 /* BRYG */;
+			targetProxy = B0B0B0B0B0B0B0B0B0B00018 /* PBXContainerItemProxy */;
 		};
-		CCD40ADF1B3083F20076DAF6 /* LaunchScreen.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				CCD40AE01B3083F20076DAF6 /* Base */,
-			);
-			name = LaunchScreen.xib;
-			sourceTree = "<group>";
+		B0B0B0B0B0B0B0B0B0B00039 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0B0B0B0B0B0B0B0B0B00010 /* BRYG */;
+			targetProxy = B0B0B0B0B0B0B0B0B0B00038 /* PBXContainerItemProxy */;
 		};
-/* End PBXVariantGroup section */
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		CCD40AEE1B3083F30076DAF6 /* Debug */ = {
+		B0B0B0B0B0B0B0B0B0B00023 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0B0B0B0B0B0B0B0B0B00050 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: Ahmed Omer (4X47BZQL5B)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Ahmed Omer (4X47BZQL5B)";
 				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -347,118 +326,280 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
-				MTL_ENABLE_DEBUG_INFO = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PROVISIONING_PROFILE = "c92f1492-65d6-419c-967b-7a1f6416f826";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		CCD40AEF1B3083F30076DAF6 /* Release */ = {
+		B0B0B0B0B0B0B0B0B0B00024 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0B0B0B0B0B0B0B0B0B00050 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Ahmed Omer (Q3R62QP3RB)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Ahmed Omer (Q3R62QP3RB)";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PROVISIONING_PROFILE = "dce6f393-8ee6-4c22-a51e-2765a5050fec";
+				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		CCD40AF11B3083F30076DAF6 /* Debug */ = {
+		B0B0B0B0B0B0B0B0B0B00025 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E15016BF4A81EE0B32FC3885 /* Pods.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				FRAMEWORK_SEARCH_PATHS = (
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = BRYG;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/BRYG",
+					"@executable_path/Frameworks",
 				);
-				INFOPLIST_FILE = BRYG/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.bryg;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		CCD40AF21B3083F30076DAF6 /* Release */ = {
+		B0B0B0B0B0B0B0B0B0B00026 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A6C39C49F9BB56AE438CD35A /* Pods.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				FRAMEWORK_SEARCH_PATHS = (
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = BRYG;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/BRYG",
+					"@executable_path/Frameworks",
 				);
-				INFOPLIST_FILE = BRYG/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.ahmedomer.bryg;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B0B0B0B0B0B0B0B0B0B00027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BRYG.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BRYG";
+			};
+			name = Debug;
+		};
+		B0B0B0B0B0B0B0B0B0B00028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BRYG.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BRYG";
+			};
+			name = Release;
+		};
+		B0B0B0B0B0B0B0B0B0B00040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BRYG;
+			};
+			name = Debug;
+		};
+		B0B0B0B0B0B0B0B0B0B00041 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRYG_BUNDLE_IDENTIFIER).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BRYG;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CCD40AC81B3083F20076DAF6 /* Build configuration list for PBXProject "BRYG" */ = {
+		B0B0B0B0B0B0B0B0B0B00020 /* Build configuration list for PBXProject "BRYG" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CCD40AEE1B3083F30076DAF6 /* Debug */,
-				CCD40AEF1B3083F30076DAF6 /* Release */,
+				B0B0B0B0B0B0B0B0B0B00023 /* Debug */,
+				B0B0B0B0B0B0B0B0B0B00024 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CCD40AF01B3083F30076DAF6 /* Build configuration list for PBXNativeTarget "BRYG" */ = {
+		B0B0B0B0B0B0B0B0B0B00021 /* Build configuration list for PBXNativeTarget "BRYG" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CCD40AF11B3083F30076DAF6 /* Debug */,
-				CCD40AF21B3083F30076DAF6 /* Release */,
+				B0B0B0B0B0B0B0B0B0B00025 /* Debug */,
+				B0B0B0B0B0B0B0B0B0B00026 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0B0B0B0B0B0B0B0B0B00022 /* Build configuration list for PBXNativeTarget "BRYGTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B0B0B0B0B0B0B0B0B00027 /* Debug */,
+				B0B0B0B0B0B0B0B0B0B00028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0B0B0B0B0B0B0B0B0B00037 /* Build configuration list for PBXNativeTarget "BRYGUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B0B0B0B0B0B0B0B0B00040 /* Debug */,
+				B0B0B0B0B0B0B0B0B0B00041 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = CCD40AC51B3083F20076DAF6 /* Project object */;
+	rootObject = B0B0B0B0B0B0B0B0B0B00001 /* Project object */;
 }

@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in BRYG doesn't work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open 8 × 8
+        2. Swipe left twice
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 15 Pro, iOS 27.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: BRYG version
+      description: Shown on the About (i) screen.
+      placeholder: 2.0 (1)
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings

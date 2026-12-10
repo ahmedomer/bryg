@@ -1,0 +1,13 @@
+// Signing and identity settings shared by every target.
+//
+// Simulator builds and tests need nothing here. To run on a device, create
+// Config/Signing.local.xcconfig (it is git-ignored) with your own team and a bundle
+// identifier registered to that team, for example:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//     BRYG_BUNDLE_IDENTIFIER = com.example.bryg
+
+DEVELOPMENT_TEAM =
+BRYG_BUNDLE_IDENTIFIER = com.ahmedomer.bryg
+
+#include? "Signing.local.xcconfig"

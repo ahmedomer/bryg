@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Tooling
+*.xcresult
+
+# Local signing overrides
+Config/Signing.local.xcconfig
+
+# Shared scheme (overrides global ignores of *.xcscheme)
+!BRYG.xcodeproj/xcshareddata/xcschemes/*.xcscheme
