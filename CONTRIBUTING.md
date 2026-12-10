@@ -1,6 +1,6 @@
 # Contributing to BRYG
 
-Thanks for your interest in BRYG. Bug reports, fixes and ideas are all welcome.
+This is a personal project. Bug reports are welcome through [GitHub Issues](https://github.com/ahmedomer/bryg/issues), but I'm not accepting pull requests right now. The rest of this guide documents how the project is built, tested and changed.
 
 ## Principles
 
@@ -9,8 +9,6 @@ BRYG is deliberately small. Changes should keep it:
 - **Offline and private:** no network requests, accounts, analytics, ads or tracking. The App Store privacy label is "Data Not Collected", and it should stay that way.
 - **Dependency-free:** Apple frameworks only.
 - **Minimal:** a calm interface with few moving parts.
-
-If you plan something large, open an issue first so we can agree on the approach.
 
 ## Getting started
 

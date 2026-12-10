@@ -166,7 +166,7 @@ docs/                          GitHub Pages site: home, privacy policy, support,
 appstore/
 ├── metadata.md                App Store name, subtitle, keywords, description and review notes
 └── privacy-guide.md           How to publish the privacy policy and fill in App Store Connect
-.github/                       CI workflow, Dependabot, issue forms and pull request template
+.github/                       CI workflow, Dependabot, bug report form and pull request template
 .swift-format, .editorconfig   Code style
 ```
 
@@ -230,7 +230,7 @@ The privacy label stays "Data Not Collected" as long as the app makes no network
 
 ## Contributing
 
-Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the project principles, branch and commit naming, and what to include in a pull request.
+This is a personal project. Bug reports are welcome, but I'm not accepting pull requests right now. [CONTRIBUTING.md](CONTRIBUTING.md) covers the project principles, setup, tests, code style, and branch and commit naming.
 
 ## Privacy
 
