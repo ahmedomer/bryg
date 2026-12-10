@@ -127,15 +127,23 @@ Apple needs at least one set for each device family the app supports. Smaller si
 | iPhone 6.9" | iPhone 18 Pro Max | 1320 × 2868 | Yes |
 | iPad 13" | iPad Pro 13-inch | 2064 × 2752 | Yes, because the app supports iPad |
 
-Suggested order (3–5 screenshots), with an optional short caption for each:
+Generate both sets with:
 
-1. **8×8 board mid-game.** *Slide every color into its corner.*
-2. **Home screen** with a few sizes unlocked and best scores. *Five boards, from 4×4 to 16×16.*
-3. **4×4 board, nearly solved.** *Swipe a block or tap to push a whole line.*
-4. **Win sheet** showing "New best!". *Fewest moves wins.*
-5. **16×16 board in dark mode.** *No ads. No accounts. Fully offline.*
+```sh
+scripts/app-store-screenshots.sh
+```
 
-The UI tests can save screenshots of these screens: run them on the simulators above with `TEST_RUNNER_SCREENSHOTS=/path/to/folder`.
+It captures the real app on both simulators (9:41 status bar, light and dark mode), then lays out each screenshot: a headline on one of the four block colors, with the screen in a device frame. The finished PNGs land in `appstore/screenshots/` (git-ignored), named `iphone-*` and `ipad-*`. Upload them in this order:
+
+| # | Screen | Background | Headline | Subheadline |
+|---|---|---|---|---|
+| 1 | 8×8 board partway through | Blue | Sort the colors. | Slide every block into its corner. |
+| 2 | Home, three sizes solved and 12×12 in progress | Red | Start small. Go big. | From a quick 4×4 to the classic 16×16. |
+| 3 | 6×6 board with a few blocks left | Yellow | Every move counts. | Slide one block, or push a whole line. |
+| 4 | Win sheet with "New best!" | Green | Beat your best. | Your best score is kept for every board. |
+| 5 | 16×16 board in dark mode | Near-black | Just you and 255 blocks. | Calm, private and fully offline. |
+
+To change the words or colors, edit `scripts/app-store-screenshots.swift`; to change a screen, edit `BRYGUITests/AppStoreScreenshots.swift`.
 
 ## App Review information
 
