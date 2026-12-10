@@ -80,10 +80,10 @@ DESIGNED FOR EVERYONE
 BRYG is named after its four colors: Blue, Red, Yellow and Green.
 ```
 
-### Keywords (93/100)
-Separate with commas and no spaces. Words already in the name or subtitle (bryg, color, sorting, puzzle, slide, sort) count automatically, so the list can drop some of them if you need room.
+### Keywords (95/100)
+Separate with commas and no spaces. Words already in the name or subtitle (bryg, color, sorting, puzzle, slide, sort) count automatically, so they're left out to make room for others.
 ```text
-sliding,puzzle,color,sort,blocks,tiles,logic,brain,minimal,strategy,board,offline,relaxing,15
+sliding,blocks,tiles,logic,brain,minimal,strategy,board,offline,relaxing,15,zen,quadrant,colour
 ```
 
 ### What's New in This Version (438/4000)
