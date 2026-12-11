@@ -7,6 +7,8 @@
 
 A minimal sliding puzzle for iPhone and iPad. Slide the blocks until every color sits in its own corner, in as few moves as you can.
 
+**[Download on the App Store](https://apps.apple.com/app/id1007459535)**
+
 <p>
   <img src="docs/images/home.png" width="200" alt="Home screen listing the board sizes">
   <img src="docs/images/game.png" width="200" alt="An 8 by 8 board in progress">
